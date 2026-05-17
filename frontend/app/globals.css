@@ -1,0 +1,189 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* opensearchAnything palette — neutral hue 0, primary brand red 0 72% 51%
+   across both modes so brand stays consistent. Light mode only for now. */
+:root {
+  /* Background / foreground */
+  --bg: hsl(0 0% 100%);              /* #ffffff */
+  --fg: hsl(0 0% 3.9%);              /* #0a0a0a */
+  --fg-soft: hsl(0 0% 14%);          /* #242424 */
+  --muted: hsl(0 0% 40%);            /* #666666 */
+  --muted-soft: hsl(0 0% 60%);       /* #999999 */
+  --border: hsl(0 0% 90%);           /* #e5e5e5 */
+  --border-strong: hsl(0 0% 82%);    /* #d1d1d1 */
+  --surface: hsl(0 0% 98%);          /* #fafafa */
+  --surface-elev: hsl(0 0% 100%);    /* #ffffff */
+
+  /* Brand — opensearchAnything red */
+  --accent: hsl(0 72% 51%);          /* #dc2626 */
+  --accent-fg: hsl(0 0% 100%);       /* #ffffff text on red */
+  --accent-soft: hsl(0 72% 96%);     /* #fde8e8 — focus ring / hover wash */
+  --accent-hover: hsl(0 72% 45%);    /* #c41f1f */
+
+  --danger: hsl(0 72% 51%);          /* aliased to brand red intentionally */
+  --success: hsl(142 71% 38%);       /* #15803d */
+
+  --shadow-card: 0 1px 2px 0 rgb(0 0 0 / 0.04), 0 1px 3px 0 rgb(0 0 0 / 0.06);
+  --shadow-elev: 0 10px 30px -10px rgb(0 0 0 / 0.10), 0 4px 12px -2px rgb(0 0 0 / 0.06);
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--fg);
+  /* System-first stack — native-feeling on every OS */
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji", sans-serif;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+/* Ambient peach gradient — adds warmth without competing with content */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(220, 38, 38, 0.06), transparent 60%),
+    radial-gradient(ellipse 60% 40% at 100% 0%, rgba(220, 38, 38, 0.04), transparent 50%),
+    radial-gradient(ellipse 50% 40% at 0% 100%, rgba(220, 38, 38, 0.03), transparent 50%);
+}
+
+/* Magic Card spotlight (mouse-following radial gradient) */
+.magic-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.magic-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  /* Brand-tinted spotlight (very subtle red) */
+  background: radial-gradient(
+    400px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(220, 38, 38, 0.08),
+    transparent 40%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+.magic-card:hover::before {
+  opacity: 1;
+}
+.magic-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Shimmer button — rotating glow */
+@keyframes shimmer-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+.shimmer-btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.shimmer-btn::before {
+  content: "";
+  position: absolute;
+  inset: -150%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(255, 255, 255, 0.55) 30deg,
+    transparent 60deg
+  );
+  animation: shimmer-spin 3s linear infinite;
+  z-index: -1;
+}
+.shimmer-btn::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  background: var(--accent);
+  border-radius: inherit;
+  z-index: -1;
+}
+
+/* Shiny text — gradient sweep */
+@keyframes shiny-sweep {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+.shiny-text {
+  background: linear-gradient(
+    90deg,
+    var(--muted) 0%,
+    var(--accent) 50%,
+    var(--muted) 100%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shiny-sweep 3s linear infinite;
+}
+
+/* Soft fade-in for cards */
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.card-in {
+  animation: card-in 0.4s ease-out both;
+}
+
+/* Border-beam — animated border line */
+@keyframes beam-spin {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+.border-beam {
+  position: relative;
+}
+.border-beam::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--accent) 50%,
+    transparent
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  background-size: 200% 100%;
+  animation: shiny-sweep 4s linear infinite;
+  pointer-events: none;
+}
+
+/* Native media controls — keep simple, use system style */
+input[type="search"],
+input[type="text"] {
+  font-family: inherit;
+}
